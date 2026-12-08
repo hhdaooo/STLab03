@@ -1,0 +1,44 @@
+............F.F..............................F.....F.....F..F..FF        [100%]
+=================================== FAILURES ===================================
+E   assert 2 == 1
+     +  where 2 = parked_hours(datetime.datetime(1900, 1, 1, 8, 0), datetime.datetime(1900, 1, 1, 9, 0))
+/content/stlab03_eduparking/test_functions.py:72: assert 2 == 1
+E   assert 3 == 2
+     +  where 3 = parked_hours(datetime.datetime(1900, 1, 1, 8, 0), datetime.datetime(1900, 1, 1, 10, 0))
+/content/stlab03_eduparking/test_functions.py:72: assert 3 == 2
+E   AssertionError: assert True is False
+     +  where True = can_enter('59B-16469')
+     +    where can_enter = <parking_app.ParkingLot object at 0x7ec0d022aad0>.can_enter
+     +      where <parking_app.ParkingLot object at 0x7ec0d022aad0> = <test_lot.TestReq06CanEnter object at 0x7ec0d01b9350>.lot
+/content/stlab03_eduparking/test_lot.py:48: AssertionError: assert True is False
+E   Failed: DID NOT RAISE ValueError
+/content/stlab03_eduparking/test_lot.py:83: Failed: DID NOT RAISE ValueError
+E   assert 2 == 1
+     +  where 2 = <parking_app.ParkingLot object at 0x7ec0d01f7950>.occupied
+     +    where <parking_app.ParkingLot object at 0x7ec0d01f7950> = <test_lot.TestReq09AlreadyInside object at 0x7ec0d0228e10>.lot
+/content/stlab03_eduparking/test_lot.py:182: assert 2 == 1
+E   assert 30000 == 20000
+/content/stlab03_eduparking/test_lot.py:239: assert 30000 == 20000
+E   assert 5000 == 55000
+     +  where 5000 = <parking_app.ParkingLot object at 0x7ec0d00472f0>.revenue
+     +    where <parking_app.ParkingLot object at 0x7ec0d00472f0> = <test_lot.TestReq12LostTicket object at 0x7ec0d0229590>.lot
+/content/stlab03_eduparking/test_lot.py:295: assert 5000 == 55000
+E   assert 30000 == 80000
+     +  where 30000 = <parking_app.ParkingLot object at 0x7ec0d00f6b50>.revenue
+     +    where <parking_app.ParkingLot object at 0x7ec0d00f6b50> = <test_lot.TestReq12LostTicket object at 0x7ec0d02296d0>.lot
+/content/stlab03_eduparking/test_lot.py:313: assert 30000 == 80000
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.18-final-0 _______________
+
+Coverage JSON written to file reports/v1/coverage.json
+- Generated html report: file:///content/stlab03_eduparking/reports/v1/pytest_report.html -
+=========================== short test summary info ============================
+FAILED test_functions.py::TestReq02ParkedHours::test_edge_parked_hours_rounding[08:00-09:00-1]
+FAILED test_functions.py::TestReq02ParkedHours::test_edge_parked_hours_rounding[08:00-10:00-2]
+FAILED test_lot.py::TestReq06CanEnter::test_edge_can_enter_conditions[59B-16469-False-100000-False]
+FAILED test_lot.py::TestReq06CanEnter::test_negative_check_in_rejected_when_not_allowed[59B-16469-False-100000]
+FAILED test_lot.py::TestReq09AlreadyInside::test_negative_check_in_duplicate_vehicle_keeps_state_unchanged
+FAILED test_lot.py::TestReq10CheckOutSuccess::test_positive_check_out_accumulates_revenue
+FAILED test_lot.py::TestReq12LostTicket::test_positive_check_out_with_lost_ticket_adds_surcharge_to_fee_and_revenue
+FAILED test_lot.py::TestReq12LostTicket::test_edge_check_out_lost_ticket_when_motorbike_fee_reaches_cap
+8 failed, 57 passed in 0.40s
